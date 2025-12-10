@@ -2,22 +2,21 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login as loginService } from '../services/authService';
 import { useAuth } from '../context/AuthContext';
+import { LoginForm } from '../components/organisms';
 
 const Login = () => {
-  const [usuario, setUsuario] = useState('');
-  const [contrasena, setContrasena] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { login } = useAuth();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (formData) => {
     setError('');
     setLoading(true);
 
     try {
-      const userData = await loginService(usuario, contrasena);
+      // El backend usa 'usuario' y 'contrasena', pero el formulario usa 'email' y 'password'
+      const userData = await loginService(formData.email, formData.password);
       login(userData);
       navigate('/dashboard');
     } catch (err) {
@@ -35,39 +34,11 @@ const Login = () => {
           <p>Tienda de Videojuegos</p>
         </div>
         
-        <form onSubmit={handleSubmit} className="login-form">
-          <div className="form-group">
-            <label htmlFor="usuario">Usuario</label>
-            <input
-              type="text"
-              id="usuario"
-              value={usuario}
-              onChange={(e) => setUsuario(e.target.value)}
-              placeholder="Ingresa tu usuario"
-              required
-              disabled={loading}
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="contrasena">Contraseña</label>
-            <input
-              type="password"
-              id="contrasena"
-              value={contrasena}
-              onChange={(e) => setContrasena(e.target.value)}
-              placeholder="Ingresa tu contraseña"
-              required
-              disabled={loading}
-            />
-          </div>
-
-          {error && <div className="error-message">{error}</div>}
-
-          <button type="submit" className="login-button" disabled={loading}>
-            {loading ? 'Iniciando sesión...' : 'Iniciar Sesión'}
-          </button>
-        </form>
+        <LoginForm 
+          onSubmit={handleSubmit}
+          loading={loading}
+          error={error}
+        />
 
         <div className="login-footer">
           <p>Sistema de Gestión de Videojuegos</p>

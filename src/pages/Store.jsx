@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { getAllGames, getAvailableGames, getGamesByCategory } from '../services/gameService';
+import { getAvailableGames } from '../services/gameService';
 import { GAME_CATEGORIES } from '../utils/constants';
+import { GameGrid } from '../components/organisms';
+import { SearchBar } from '../components/molecules';
 
 const Store = () => {
   const [games, setGames] = useState([]);
@@ -48,9 +50,14 @@ const Store = () => {
     setFilteredGames(filtered);
   };
 
-  if (loading) {
-    return <div className="loading">Cargando videojuegos...</div>;
-  }
+  const handleAddToCart = (game) => {
+    alert(`${game.nombre} agregado al carrito`);
+  };
+
+  const categoryOptions = Object.entries(GAME_CATEGORIES).map(([key, value]) => ({
+    value: key,
+    label: value
+  }));
 
   if (error) {
     return <div className="error">{error}</div>;
@@ -63,65 +70,21 @@ const Store = () => {
         <p>Encuentra los mejores juegos para tu plataforma favorita</p>
       </div>
 
-      <div className="store-filters">
-        <div className="search-bar">
-          <input
-            type="text"
-            placeholder="Buscar videojuegos..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
+      <SearchBar
+        searchTerm={searchTerm}
+        onSearchChange={setSearchTerm}
+        categories={categoryOptions}
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
+        placeholder="Buscar videojuegos..."
+      />
 
-        <div className="category-filters">
-          <button
-            className={selectedCategory === 'TODOS' ? 'active' : ''}
-            onClick={() => setSelectedCategory('TODOS')}
-          >
-            Todos
-          </button>
-          {Object.entries(GAME_CATEGORIES).map(([key, value]) => (
-            <button
-              key={key}
-              className={selectedCategory === key ? 'active' : ''}
-              onClick={() => setSelectedCategory(key)}
-            >
-              {value}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="games-grid">
-        {filteredGames.length === 0 ? (
-          <div className="no-games">
-            <p>No se encontraron videojuegos</p>
-          </div>
-        ) : (
-          filteredGames.map((game) => (
-            <div key={game.id} className="game-card">
-              <div className="game-image">
-                <span className="game-icon">🎮</span>
-              </div>
-              <div className="game-info">
-                <h3>{game.nombre}</h3>
-                <p className="game-category">{game.categoria}</p>
-                <p className="game-platform">{game.plataforma}</p>
-                <p className="game-description">{game.descripcion}</p>
-                <div className="game-footer">
-                  <span className="game-price">${game.precio}</span>
-                  <span className="game-stock">
-                    Stock: {game.stock}
-                  </span>
-                </div>
-                <button className="add-to-cart-button">
-                  Agregar al Carrito
-                </button>
-              </div>
-            </div>
-          ))
-        )}
-      </div>
+      <GameGrid
+        games={filteredGames}
+        onAddToCart={handleAddToCart}
+        loading={loading}
+        emptyMessage="No se encontraron videojuegos"
+      />
     </div>
   );
 };

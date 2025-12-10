@@ -1,10 +1,21 @@
 # LEVEL-UP GAMER - Frontend
 
-Sistema de gestión para tienda de videojuegos desarrollado con React + Vite.
+Sistema de gestión para tienda de videojuegos desarrollado con React + Vite siguiendo **Atomic Design**.
 
 ## 🎮 Descripción
 
 Frontend de la tienda LEVEL-UP GAMER que permite gestionar videojuegos, pedidos y usuarios con autenticación y control de acceso basado en roles (ADMIN, VENDEDOR, CLIENTE).
+
+## 🏗️ Arquitectura
+
+Este proyecto implementa el patrón **Atomic Design** para máxima reusabilidad y mantenibilidad:
+
+- **Átomos** (7 componentes): Button, Input, Label, Badge, Loader, Select, Textarea
+- **Moléculas** (6 componentes): FormField, GameCard, SearchBar, StatCard, DashboardCard, Modal
+- **Organismos** (5 componentes): LoginForm, GameForm, GameGrid, OrderForm, UserForm
+- **Páginas** (8): Login, Dashboard, Store, GameList, OrderList, CreateOrder, UserManagement, Reports
+
+📖 **Ver documentación completa:** [ARQUITECTURA_ATOMIC_DESIGN.md](./ARQUITECTURA_ATOMIC_DESIGN.md)
 
 ## 🚀 Características
 
@@ -13,10 +24,12 @@ Frontend de la tienda LEVEL-UP GAMER que permite gestionar videojuegos, pedidos 
   - ADMIN: Acceso completo al sistema
   - VENDEDOR: Gestión de pedidos y visualización de reportes
   - CLIENTE: Compra de videojuegos y consulta de pedidos
-- **Gestión de Videojuegos**: CRUD completo (solo ADMIN)
-- **Gestión de Pedidos**: Creación y seguimiento de pedidos
+- **Gestión de Videojuegos**: CRUD completo con validaciones robustas (solo ADMIN)
+- **Gestión de Pedidos**: Creación y seguimiento con cálculo automático de totales
 - **Reportes**: Estadísticas de ventas y productos más vendidos
-- **Tienda**: Catálogo de videojuegos con filtros por categoría
+- **Tienda**: Catálogo de videojuegos con búsqueda y filtros por categoría
+- **Componentes Documentados**: Todos con PropTypes y JSDoc
+- **Validaciones Completas**: Email, passwords, stock, cantidades, etc.
 
 ## 📋 Requisitos Previos
 

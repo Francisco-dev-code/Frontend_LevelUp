@@ -2,6 +2,7 @@ import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { ROLES } from '../utils/constants';
 import { getPermissions } from '../utils/roleValidator';
+import { DashboardCard, StatCard } from '../components/molecules';
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -16,63 +17,82 @@ const Dashboard = () => {
         </p>
       </div>
 
+      <div className="dashboard-stats">
+        <StatCard
+          title="Usuario Activo"
+          value={user?.usuario || 'N/A'}
+          icon="👤"
+          variant="primary"
+        />
+        <StatCard
+          title="Rol del Sistema"
+          value={user?.rol || 'N/A'}
+          icon="🔐"
+          variant="success"
+        />
+      </div>
+
       <div className="dashboard-cards">
         {permissions.canViewGames && (
-          <div className="dashboard-card">
-            <div className="card-icon">🎮</div>
-            <h3>Catálogo de Juegos</h3>
-            <p>Explora nuestro catálogo de videojuegos disponibles</p>
-            <a href="/store" className="card-link">Ver Tienda</a>
-          </div>
+          <DashboardCard
+            icon="🎮"
+            title="Catálogo de Juegos"
+            description="Explora nuestro catálogo de videojuegos disponibles"
+            linkTo="/store"
+            linkText="Ver Tienda"
+          />
         )}
 
         {permissions.canManageGames && (
-          <div className="dashboard-card">
-            <div className="card-icon">📦</div>
-            <h3>Gestión de Juegos</h3>
-            <p>Administra el inventario de videojuegos</p>
-            <a href="/games" className="card-link">Gestionar</a>
-          </div>
+          <DashboardCard
+            icon="📦"
+            title="Gestión de Juegos"
+            description="Administra el inventario de videojuegos"
+            linkTo="/games"
+            linkText="Gestionar"
+          />
         )}
 
         {permissions.canViewOrders && (
-          <div className="dashboard-card">
-            <div className="card-icon">📋</div>
-            <h3>{user?.rol === ROLES.CLIENTE ? 'Mis Pedidos' : 'Pedidos'}</h3>
-            <p>
-              {user?.rol === ROLES.CLIENTE 
-                ? 'Consulta el estado de tus pedidos' 
-                : 'Gestiona los pedidos de la tienda'}
-            </p>
-            <a href="/orders" className="card-link">Ver Pedidos</a>
-          </div>
+          <DashboardCard
+            icon="📋"
+            title={user?.rol === ROLES.CLIENTE ? 'Mis Pedidos' : 'Pedidos'}
+            description={user?.rol === ROLES.CLIENTE 
+              ? 'Consulta el estado de tus pedidos' 
+              : 'Gestiona los pedidos de la tienda'}
+            linkTo="/orders"
+            linkText="Ver Pedidos"
+          />
         )}
 
         {permissions.canCreateOrder && (
-          <div className="dashboard-card">
-            <div className="card-icon">🛒</div>
-            <h3>Nuevo Pedido</h3>
-            <p>Crea un nuevo pedido de videojuegos</p>
-            <a href="/create-order" className="card-link">Crear Pedido</a>
-          </div>
+          <DashboardCard
+            icon="🛒"
+            title="Nuevo Pedido"
+            description="Crea un nuevo pedido de videojuegos"
+            linkTo="/create-order"
+            linkText="Crear Pedido"
+          />
         )}
 
         {permissions.canViewUsers && (
-          <div className="dashboard-card">
-            <div className="card-icon">👥</div>
-            <h3>Usuarios</h3>
-            <p>Administra los usuarios del sistema</p>
-            <a href="/users" className="card-link">Gestionar Usuarios</a>
-          </div>
+          <DashboardCard
+            icon="👥"
+            title="Usuarios"
+            description="Administra los usuarios del sistema"
+            linkTo="/users"
+            linkText="Gestionar Usuarios"
+          />
         )}
 
         {permissions.canViewReports && (
-          <div className="dashboard-card">
-            <div className="card-icon">📊</div>
-            <h3>Reportes</h3>
-            <p>Consulta estadísticas y reportes de ventas</p>
-            <a href="/reports" className="card-link">Ver Reportes</a>
-          </div>
+          <DashboardCard
+            icon="📊"
+            title="Reportes"
+            description="Consulta estadísticas y reportes de ventas"
+            linkTo="/reports"
+            linkText="Ver Reportes"
+          />
         )}
       </div>
 
